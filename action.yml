@@ -1,0 +1,63 @@
+name: DevLog - LinkedIn drafts from your GitHub activity
+description: Turns your weekly commits and merged PRs into LinkedIn post ideas and drafts, delivered by email. Never posts anything.
+author: Suzana121
+branding:
+  icon: edit-3
+  color: blue
+
+inputs:
+  config:
+    description: Path to devlog.yml, relative to the repository root.
+    default: devlog.yml
+  github-token:
+    description: >
+      Token used to read activity. The default GITHUB_TOKEN only sees public repos;
+      use a fine-grained read-only PAT to include private repos.
+    default: ${{ github.token }}
+  dry-run:
+    description: Print the ideas to the log only. Write no files and send no email.
+    default: "false"
+  commit:
+    description: Commit the generated ideas/ and drafts/ files back to the repository.
+    default: "true"
+
+outputs:
+  ideas-file:
+    description: Path of the ideas file written this run.
+    value: ${{ steps.run.outputs.ideas-file }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install devlog
+      shell: bash
+      run: pip install --quiet "${{ github.action_path }}"
+
+    - name: Generate ideas
+      id: run
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: |
+        args=(run --config "${{ inputs.config }}")
+        if [ "${{ inputs.dry-run }}" = "true" ]; then args+=(--dry-run); fi
+        devlog "${args[@]}"
+        echo "ideas-file=ideas/$(date -u +%F).md" >> "$GITHUB_OUTPUT"
+
+    - name: Commit drafts
+      if: inputs.commit == 'true' && inputs.dry-run != 'true'
+      shell: bash
+      run: |
+        git config user.name "devlog[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add ideas drafts 2>/dev/null || true
+        if git diff --cached --quiet; then
+          echo "nothing to commit"
+        else
+          git commit -m "DevLog: post ideas $(date -u +%F)"
+          git push
+        fi

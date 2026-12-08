@@ -1,0 +1,12 @@
+{
+  "commits": [
+    {"repo": "you/rpg-game", "message": "feat(ai): enemy pathfinding with NavigationAgent3D"},
+    {"repo": "you/rpg-game", "message": "fix: enemies stuck on stairs"},
+    {"repo": "you/rpg-game", "message": "Merge branch 'main' into dev"},
+    {"repo": "you/books-app", "message": "add search bar with debounce"},
+    {"repo": "you/books-app", "message": "chore: bump vite from 5.1 to 5.2"}
+  ],
+  "pull_requests": [
+    {"repo": "you/rpg-game", "number": 7, "title": "Enemy AI: chase and patrol states"}
+  ]
+}

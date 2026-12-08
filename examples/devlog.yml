@@ -1,0 +1,35 @@
+# Example DevLog config. Copy it to the root of the repo that runs the workflow.
+github_user: your-github-username
+language: en            # he | en
+days: 7                 # how far back to look
+ideas_count: 3
+repeat_window_days: 28  # don't suggest a pillar you posted about in this window
+
+# Optional: only these repos (default: every repo you pushed to in the window)
+# repos: [you/rpg-game, you/books-app]
+
+pillars:
+  - name: Game dev
+    repos: [rpg-game]
+    keywords: [godot, enemy, shader, level]
+    hashtags: ["#GameDev", "#Godot"]
+  - name: Books app
+    repos: [books-app]
+    keywords: [react, books]
+    hashtags: ["#React", "#WebDev"]
+  - name: Learning
+    keywords: [leetcode, sql, interview]
+    hashtags: ["#LeetCode", "#Python"]
+
+# Topics to keep out of suggestions until a date
+blocked_topics:
+  - {keyword: secret-project, until: 2027-01-01}
+
+notes_file: weekly-notes.md   # lines like "- 2026-12-08 — what happened"
+post_log_file: post-log.md    # markdown table: | date | topic | ...
+output_dir: .                 # writes ideas/ and drafts/ here
+
+llm:
+  provider: template          # template (no key) | openai-compatible
+  # base_url: https://api.groq.com/openai/v1
+  # model: llama-3.3-70b-versatile

@@ -1,0 +1,39 @@
+# English post templates. Same placeholders as he.yml.
+missing: "[TODO: {what}]"
+missing_work: "what I worked on this week"
+missing_challenge: "the main difficulty and how I solved it"
+missing_lesson: "what I learned, in one sentence"
+missing_next: "what comes next"
+
+styles:
+  - name: problem-solution
+    hook: "I got stuck this week, and it taught me something 👇"
+    body: |
+      I was working on {pillar}, and one thing defined the week: {main}.
+
+      On paper it looked simple. In practice, {challenge}.
+
+      What I actually did:
+      {bullets}
+
+      What I'm taking forward: {lesson}.
+
+      Next week? {next}.
+    cta: "Have you ever been stuck like this? How did you get out?"
+
+  - name: progress-update
+    hook: "Quick update from this week: {main}"
+    body: |
+      I keep building in public, and this week the progress was on {pillar}.
+
+      What shipped:
+      {bullets}
+
+      The hardest part was {challenge}.
+
+      What surprised me most: {lesson}.
+
+      I share this because I think you learn fastest when you show the process, not only the result.
+
+      Next step: {next}.
+    cta: "Curious: what would you have done differently?"

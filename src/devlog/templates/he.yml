@@ -1,0 +1,40 @@
+# Hebrew post templates. Placeholders: {pillar} {topic} {main} {bullets}
+# {challenge} {lesson} {next}. Missing facts become [להשלים: ...].
+missing: "[להשלים: {what}]"
+missing_work: "מה עשיתי השבוע"
+missing_challenge: "מה היה הקושי העיקרי ואיך פתרתי אותו"
+missing_lesson: "מה למדתי מזה, במשפט אחד"
+missing_next: "מה הצעד הבא"
+
+styles:
+  - name: problem-solution
+    hook: "השבוע נתקעתי, ובסוף זה לימד אותי משהו 👇"
+    body: |
+      עבדתי על {pillar}, ובמרכז השבוע עמד דבר אחד: {main}.
+
+      על הנייר זה נראה פשוט. בפועל, {challenge}.
+
+      מה עשיתי בפועל:
+      {bullets}
+
+      הדבר שאני לוקחת מזה הלאה: {lesson}.
+
+      ובשבוע הבא? {next}.
+    cta: "גם לכם יצא להיתקע ככה? איך פתרתם?"
+
+  - name: progress-update
+    hook: "עדכון קצר מהשבוע: {main}"
+    body: |
+      אני ממשיכה לבנות בפומבי, והשבוע ההתקדמות הייתה ב{pillar}.
+
+      מה נכנס:
+      {bullets}
+
+      החלק הכי מאתגר היה {challenge}.
+
+      מה שהכי הפתיע אותי: {lesson}.
+
+      אני משתפת את זה כי אני מאמינה שמתקדמים הכי מהר כשמראים את הדרך, לא רק את התוצאה.
+
+      הצעד הבא: {next}.
+    cta: "אשמח לשמוע: מה הייתם עושים אחרת?"
